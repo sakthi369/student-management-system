@@ -1,278 +1,70 @@
-🎓 Student Management System
+# 🎓 Student Management System
 
-A full-stack Student Management System developed as a web development project to efficiently manage student records, academic information, departments, and student data through a centralized web application.
+A full-stack web application to manage student records — add, view, edit, delete, search and filter students by department, with a dashboard showing total and department-wise counts.
 
-The system provides a clean dashboard, student CRUD operations, search and department filtering, and a responsive user interface.
+**🌐 Live Demo:** https://sakthi-student-management.netlify.app
+**🔌 Live API:** https://student-management-api-0w61.onrender.com/api/students
 
----
-
-📌 Project Overview
-
-The Student Management System is designed to simplify the process of maintaining student records.
-
-Administrators or staff can:
-
-- View all student records
-- Add new students
-- Edit existing student information
-- Delete student records
-- Search students
-- Filter students by department
-- View student statistics through a dashboard
-- Access the application through a responsive web interface
-
-The project follows a frontend + backend + database architecture using REST APIs.
+> Note: The free backend sleeps after inactivity. The first load can take about 50 seconds to wake up. This is normal.
 
 ---
 
-✨ Features
+## ✨ Features
 
-🏠 Home Page
+- 🏠 Home page with quick navigation
+- 📊 Dashboard — total students, CSE / ECE / IT counts, recent students
+- 👨‍🎓 Student CRUD — Create, Read, Update, Delete
+- 🔎 Search by name, department, email or phone
+- 🗂️ Filter by department
+- 📱 Responsive UI for desktop, tablet and mobile
 
-- Professional landing page
-- Project overview
-- Quick navigation to Dashboard and Students
-- Technology overview
-- Responsive design
+## 🛠️ Tech Stack
 
-📊 Dashboard
+| Layer | Technology |
+|---|---|
+| Frontend | React.js, Vite, React Router, Axios, CSS |
+| Backend | Node.js, Express.js, REST API, CORS, dotenv |
+| Database | MySQL (TiDB Cloud, MySQL-compatible) |
+| Hosting (free) | Netlify (frontend) + Render (backend) + TiDB Cloud (database) |
 
-- Total student count
-- Department-wise student statistics
-- CSE student count
-- ECE student count
-- IT student count
-- Department overview with progress indicators
-- Recent student records
-- Quick action buttons
-- System information
+## 🏗️ Architecture
 
-👨‍🎓 Student Management
+```
+User Browser
+    │
+    ▼
+React Frontend  (Netlify)
+    │  Axios HTTP requests
+    ▼
+Node.js + Express Backend  (Render)
+    │  REST API + MySQL driver (SSL)
+    ▼
+MySQL Database  (TiDB Cloud)
+```
 
-Complete CRUD functionality:
+## 📁 Project Structure
 
-- Create — Add a new student
-- Read — View student records
-- Update — Edit student information
-- Delete — Remove student records
-
-🔎 Search & Filtering
-
-Students can be searched using:
-
-- Name
-- Department
-- Email
-- Phone number
-
-Students can also be filtered according to department.
-
-📱 Responsive UI
-
-The application is designed to work across:
-
-- Desktop
-- Laptop
-- Tablet
-- Mobile devices
-
----
-
-🛠️ Technologies Used
-
-Frontend
-
-- React.js
-- Vite
-- JavaScript
-- HTML5
-- CSS3
-- Axios
-- React Router
-
-Backend
-
-- Node.js
-- Express.js
-- REST API
-- CORS
-- dotenv
-
-Database
-
-- MySQL
-
-Development Tools
-
-- Visual Studio Code
-- Git
-- GitHub
-- npm
-
----
-
-🏗️ Project Architecture
-
-Student Management System
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   ├── api.js
-│   │   └── index.css
-│   │
-│   ├── package.json
-│   └── vite.config.js
-│
-├── backend/
+```
+student-management-system/
+├── frontend/          # React + Vite app
+│   └── src/
+│       ├── components/
+│       ├── pages/     # Home, Dashboard, Students, AddStudent
+│       ├── api.js     # API base URL
+│       └── App.jsx
+├── backend/           # Node.js + Express API
+│   ├── config/db.js   # MySQL connection (port + SSL support)
 │   ├── controllers/
 │   ├── routes/
-│   ├── config/
-│   ├── server.js
-│   ├── package.json
-│   └── .env
-│
-├── .gitignore
+│   └── server.js
 └── README.md
+```
 
-«The exact internal folder structure may vary depending on the current implementation.»
+## 🗄️ Database Table
 
----
-
-🔄 Application Flow
-
-User
- │
- ▼
-React Frontend
- │
- │ Axios HTTP Requests
- ▼
-Node.js + Express Backend
- │
- │ REST API
- ▼
-MySQL Database
- │
- ▼
-Student Records
-
----
-
-🗄️ Student Database Structure
-
-The student records contain information such as:
-
-Field| Description
-"id"| Unique student ID
-"name"| Student name
-"age"| Student age
-"department"| Academic department
-"email"| Student email
-"phone"| Contact number
-"year"| Academic year
-"created_at"| Record creation date
-
----
-
-🔌 API Endpoints
-
-Get all students
-
-GET /api/students
-
-Add a student
-
-POST /api/students
-
-Update a student
-
-PUT /api/students/:id
-
-Delete a student
-
-DELETE /api/students/:id
-
----
-
-📦 Installation
-
-1. Clone the repository
-
-git clone https://github.com/sakthi369/student-management-system.git
-
-Move into the project:
-
-cd student-management-system
-
----
-
-⚙️ Backend Setup
-
-Go to the backend directory:
-
-cd backend
-
-Install dependencies:
-
-npm install
-
-Create a ".env" file:
-
-PORT=5000
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=your_password
-DB_NAME=student_management
-
-«Do not upload the ".env" file to GitHub.»
-
-Start the backend:
-
-npm start
-
-The backend will run on:
-
-http://localhost:5000
-
----
-
-💻 Frontend Setup
-
-Open another terminal.
-
-Go to the frontend:
-
-cd frontend
-
-Install dependencies:
-
-npm install
-
-Start the Vite development server:
-
-npm run dev
-
-The frontend will normally be available at:
-
-http://localhost:5173
-
----
-
-🗃️ Database Setup
-
-Create the database in MySQL:
-
+```sql
 CREATE DATABASE student_management;
-
-Select the database:
-
 USE student_management;
-
-Create the students table:
 
 CREATE TABLE students (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -284,167 +76,137 @@ CREATE TABLE students (
     year INT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+```
 
-Verify the table:
+## 🔌 API Endpoints
 
-DESCRIBE students;
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/students` | Get all students |
+| POST | `/api/students` | Add a student |
+| PUT | `/api/students/:id` | Update a student |
+| DELETE | `/api/students/:id` | Delete a student |
 
 ---
 
-▶️ Running the Complete Application
+## 💻 Run Locally
 
-You need two terminals.
+```bash
+git clone https://github.com/sakthi369/student-management-system.git
+cd student-management-system
+```
 
-Terminal 1 — Backend
+**Backend** (terminal 1):
 
+```bash
 cd backend
 npm install
-npm start
+```
 
-Terminal 2 — Frontend
+Create `backend/.env` (never upload this file to GitHub):
 
-cd frontend
-npm install
-npm run dev
-
-Then open:
-
-http://localhost:5173
-
----
-
-🧪 Testing
-
-The following functionality can be tested:
-
-Student Creation
-
-1. Open the Add Student page.
-2. Enter student details.
-3. Click Add Student.
-4. Verify that the student appears in the student list.
-
-Student Update
-
-1. Open Students.
-2. Click Edit.
-3. Modify student information.
-4. Save the changes.
-5. Verify the updated record.
-
-Student Deletion
-
-1. Open Students.
-2. Click Delete.
-3. Confirm deletion.
-4. Verify that the student is removed.
-
-Search
-
-Enter a student name, department, email, or phone number in the search field.
-
-Department Filter
-
-Select a department from the department filter and verify the displayed records.
-
----
-
-🔐 Environment Variables
-
-The backend uses environment variables for database configuration.
-
-Example:
-
+```env
 PORT=5000
 DB_HOST=localhost
+DB_PORT=3306
 DB_USER=root
 DB_PASSWORD=your_password
 DB_NAME=student_management
+DB_SSL=false
+```
 
-Sensitive files such as ".env" should never be committed to GitHub.
+```bash
+npm start        # http://localhost:5000
+```
 
----
+**Frontend** (terminal 2):
 
-🚀 Deployment
+```bash
+cd frontend
+npm install
+npm run dev      # http://localhost:5173
+```
 
-The project can be deployed using free hosting platforms.
-
-Frontend
-
-The React + Vite frontend can be deployed using:
-
-- Netlify
-- Vercel
-
-Backend
-
-The Node.js + Express backend can be deployed using:
-
-- Render
-- Railway
-- Other Node.js hosting platforms
-
-Database
-
-The MySQL database can be hosted using a cloud MySQL provider.
-
-The frontend and backend should use environment variables for production API URLs and database credentials.
+For local frontend development against a local backend, set `VITE_API_URL=http://localhost:5000/api` in `frontend/.env`.
 
 ---
 
-📈 Future Improvements
+## 🚀 Deployment Process (100% Free)
 
-Possible future enhancements include:
+This project is deployed free of cost in 3 parts: **Database → Backend → Frontend**.
+No credit card is needed. If any provider shows a paid plan or asks for a card, stop and choose the free plan only.
 
-- User authentication
-- Admin and faculty roles
-- JWT authentication
-- Password encryption
-- Student profile pages
-- Attendance management
-- Marks management
-- Course management
-- Export student records to PDF/Excel
-- Pagination
-- Advanced analytics
-- Dark mode
-- Cloud database integration
-- Production deployment
+### Step 1 — Database: TiDB Cloud (Free)
+
+1. Go to https://tidbcloud.com and sign up with Google/GitHub.
+2. **Create Resource** → Plan: **Starter** (free) → Compatibility: **MySQL Compatible**.
+3. Cloud: AWS, Region: Singapore (`ap-southeast-1`) — closest to India.
+4. **Monthly Spending Limit: $0.00** — do not change this. It shows "No credit card required".
+5. Name the instance (e.g. `student-db`) and click **Create**. Wait until status is **Active**.
+6. Click **Connect** → **Generate Password**. Save the password safely. Note the **HOST**, **PORT (4000)** and **USERNAME**.
+7. Open **SQL Editor** and run the database + table SQL from the Database Table section above (run `CREATE DATABASE` first, then the rest).
+
+### Step 2 — Backend: Render (Free)
+
+1. Go to https://render.com and sign up with GitHub.
+2. **New → Web Service** → connect GitHub → select this repository.
+3. Settings:
+   - Name: `student-management-api`
+   - Language: Node, Branch: `main`
+   - Root Directory: `backend`
+   - Build Command: `npm install`
+   - Start Command: `npm start`
+   - **Compute: $0/month Free** ⚠️ Render preselects a paid $7 plan — change it to Free before deploying.
+4. Add Environment Variables (values from TiDB Connect page):
+
+   | Key | Value |
+   |---|---|
+   | `DB_HOST` | your TiDB host, e.g. `gateway01.ap-southeast-1.prod.aws.tidbcloud.com` |
+   | `DB_PORT` | `4000` |
+   | `DB_USER` | your TiDB username |
+   | `DB_PASSWORD` | your TiDB password |
+   | `DB_NAME` | `student_management` |
+   | `DB_SSL` | `true` |
+
+   ⚠️ Type the real values, not placeholder words. A wrong `DB_HOST` gives `getaddrinfo ENOTFOUND` in the logs.
+5. Click **Deploy web service**. In Logs you should see `Database connected successfully` and `Your service is live`.
+6. Test the API: open `https://<your-service>.onrender.com/api/students` — it should return JSON.
+
+> The backend code reads `DB_PORT` and `DB_SSL` from the environment, because TiDB needs port 4000 with SSL. Local MySQL uses port 3306 without SSL.
+
+### Step 3 — Frontend: Netlify (Free)
+
+1. First point the frontend to the live backend. In `frontend/src/api.js` the base URL comes from `VITE_API_URL`, with the Render API URL as fallback — update the fallback if your Render URL is different.
+2. Go to https://netlify.com and sign up with GitHub.
+3. **Add new site → Import an existing project** → select this repository.
+4. Build settings:
+   - Branch: `main`
+   - Base directory: `frontend`
+   - Build command: `npm run build`
+   - Publish directory: `frontend/dist`
+5. Click **Deploy**. Your site goes live at `https://<project-name>.netlify.app`.
+
+### Step 4 — Test the Live App
+
+1. Open the Netlify URL (first load may take ~50 seconds while Render wakes up).
+2. Add a student → check it appears in Students list and Dashboard counts.
+3. Search and department filter.
+4. Edit a student and save.
+5. Delete a student and confirm.
+
+### Free Plan Limits
+
+- **Render Free:** service sleeps after inactivity; first request after sleep is slow (~50s).
+- **TiDB Starter:** free tier with $0 spending limit; keep the limit at $0 so you are never charged.
+- **Netlify Free:** enough bandwidth/build minutes for a personal project.
 
 ---
 
-🎯 Learning Outcomes
+## 👨‍💻 Author
 
-This project helped demonstrate practical knowledge of:
+**Sakthi S** — B.E. Computer Science and Engineering (2027), Meenakshi College of Engineering
 
-- React component development
-- React Router
-- REST API development
-- Node.js and Express
-- MySQL database integration
-- CRUD operations
-- Axios API communication
-- Search and filtering
-- Responsive web design
-- Git and GitHub
-- Full-stack web application development
+- GitHub: https://github.com/sakthi369
+- LinkedIn: https://www.linkedin.com/in/sakthi-s-python-developer/
 
----
-
-👨‍💻 Developer
-
-Sakthi
-
-GitHub:
-
-https://github.com/sakthi369
-
-Project Repository:
-
-https://github.com/sakthi369/student-management-system
-
----
-
-📄 License
-
-This project is developed for educational and internship purposes.
+#BuildWithSakthi
